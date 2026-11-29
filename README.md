@@ -33,8 +33,8 @@ when the Mac wakes, and once a minute.
 
 ## Install
 
-1. Download `Color-Keeper.dmg` from the
-   [Releases page](https://github.com/MaurizioJJ/ColorKeeper/releases), open
+1. Download [`Color-Keeper.dmg`](https://github.com/MaurizioJJ/ColorKeeper/releases/latest/download/Color-Keeper.dmg)
+   (all versions: [Releases page](https://github.com/MaurizioJJ/ColorKeeper/releases)), open
    it, and drag **Color Keeper** into **Applications**.
 2. Open it from Applications. macOS says it cannot check the app, because the
    app is not notarized by Apple. Click **Done**, then open **System Settings ›
