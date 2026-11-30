@@ -2,36 +2,33 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key>
-	<string>Color Keeper</string>
 	<key>CFBundleDisplayName</key>
 	<string>Color Keeper</string>
-	<key>CFBundleIdentifier</key>
-	<string>io.github.mauriziojj.colorkeeper</string>
 	<key>CFBundleExecutable</key>
 	<string>ColorKeeper</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.mauriziojj.colorkeeper</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<!-- Without this the bundle never reaches the window server, so no menu-bar item appears. -->
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
+	<key>CFBundleName</key>
+	<string>Color Keeper</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
-	<!-- Menu bar only: no Dock icon, no window. -->
-	<key>LSUIElement</key>
-	<true/>
-	<!-- private or public; package-app.sh sets public for the download build. -->
+	<string>2</string>
 	<key>CKEdition</key>
 	<string>private</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 MaurizioJJ. MIT License.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 </dict>
 </plist>

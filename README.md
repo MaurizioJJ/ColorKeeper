@@ -101,6 +101,17 @@ swift build                   # debug build
 | `Scripts/package-app.sh` | Build, sign and install. `COLORKEEPER_OUTPUT=<folder>` builds the download version. |
 | `Scripts/make-icon.swift` | Draws the app icon |
 
+## Updates
+
+The app checks the GitHub releases once a day. When a new version is available, the menu shows **Install Update**. Click the menu-bar icon for these controls:
+
+- **Check for Updates** checks now and asks before it installs.
+- **Update Automatically** installs new versions without asking. The app then restarts. It is off by default.
+
+An update downloads the release DMG, checks that it holds this app with a valid signature, replaces the app in its folder, and restarts it. Only the downloaded app checks for updates. An app built from source does not.
+
+Versions before 1.0.1 cannot update themselves. Install 1.0.1 by hand once.
+
 ## Permissions after an update
 
 Color Keeper needs no special permission. It is not notarized by Apple, so

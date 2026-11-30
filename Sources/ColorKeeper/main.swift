@@ -36,6 +36,7 @@ final class ColorKeeper: NSObject, NSApplicationDelegate {
     private var timer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Updater.shared.start()
         Self.shared = self
         item.autosaveName = "ColorKeeper"
         let image = NSImage(systemSymbolName: "paintpalette", accessibilityDescription: "Color Keeper")!
@@ -242,6 +243,7 @@ final class ColorKeeper: NSObject, NSApplicationDelegate {
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(withTitle: "Open Displays Settings…", action: #selector(openDisplays), keyEquivalent: "").target = self
+        Updater.shared.addMenuItems(to: menu)
         menu.addItem(.separator())
         menu.addItem(withTitle: "About Color Keeper", action: #selector(showAbout), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Help and Source Code…", action: #selector(openRepository), keyEquivalent: "").target = self

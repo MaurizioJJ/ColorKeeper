@@ -9,6 +9,8 @@ set -eu
 
 cd "$(dirname "$0")/.."
 swift run ColorKeeperChecks
+check=$(mktemp -d)/updater-check
+swiftc -parse-as-library Sources/ColorKeeper/Updater.swift Scripts/UpdaterCheck.swift -o "$check" && "$check"
 out="${COLORKEEPER_OUTPUT:-}"
 if [ -n "$out" ]; then
     swift build -c release --product ColorKeeper --arch arm64 --arch x86_64
@@ -27,6 +29,8 @@ cp "$bin/ColorKeeper" "$app/Contents/MacOS/ColorKeeper"
 strip -S -x "$app/Contents/MacOS/ColorKeeper"
 cp Packaging/Info.plist "$app/Contents/Info.plist"
 [ -z "$out" ] || /usr/libexec/PlistBuddy -c "Set :CKEdition public" "$app/Contents/Info.plist"
+# The download build updates itself from the GitHub releases.
+[ -z "$out" ] || /usr/libexec/PlistBuddy -c "Add :UpdateRepo string MaurizioJJ/ColorKeeper" "$app/Contents/Info.plist"
 
 # App icon: draw the 1024 px master, then every size iconutil needs.
 iconset=$(mktemp -d)/AppIcon.iconset
